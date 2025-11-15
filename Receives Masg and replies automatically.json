@@ -1,0 +1,155 @@
+{
+  "name": "Receives Masg and replies automatically",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        -32
+      ],
+      "id": "87703b3d-aa04-449f-9625-78ba34255f45",
+      "name": "WhatsApp Trigger",
+      "webhookId": "3b48a6c0-250c-4cb6-a8ff-ccb372bee5c0",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "LReJtvwyAJPLNxsD",
+          "name": "WhatsApp OAuth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Input from previoux",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -128,
+        -32
+      ],
+      "id": "88a7567c-5cec-4e33-bc28-0e58fdcddd57",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        176
+      ],
+      "id": "a92eb655-b76e-45d1-8e19-323a8d9582f3",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qxJUuYCQ3ziCIcEV",
+          "name": "SBPLGEM"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "870699496124414",
+        "recipientPhoneNumber": "03087767686",
+        "textBody": "hi, you doin",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        224,
+        -32
+      ],
+      "id": "4c8ccbcb-7b5c-4364-a7ae-60a862eb2c3c",
+      "name": "Send message",
+      "webhookId": "485da8a0-97df-4fd7-a4f6-b357dc669646",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "Z3nOuKzeX1uFc7jw",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -64,
+        176
+      ],
+      "id": "9a37e37f-9488-4d98-aa22-0ade2593bcbb",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a700c579-f64f-487e-af75-d17cbe734ed1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "73253d55383a09cd152fb343b30234e7db7bdd1c31694e9cae17de7d3f4d2b0d"
+  },
+  "id": "u7Bu6kHOHfUUsSUV",
+  "tags": []
+}
